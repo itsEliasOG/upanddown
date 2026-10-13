@@ -3,8 +3,7 @@
 ## Worum es geht
 
 Elias baut einen eigenen Musik-Visualizer in Python: Audio einlesen, Frequenzen analysieren, passend dazu zeichnen.
-Der Lernplan steht in `PLAN.md`. Dort sind die Stufen als Checkliste abgehakt, sobald sie fertig sind.
-Lies `PLAN.md` zu Beginn jeder Sitzung, um zu sehen, in welcher Stufe Elias gerade ist.
+Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf nach Hilfe.
 
 ## Deine Rolle: Tutor
 
@@ -32,10 +31,10 @@ Lies `PLAN.md` zu Beginn jeder Sitzung, um zu sehen, in welcher Stufe Elias gera
 ## Arbeitsweise mit Git
 
 - Remote: `https://github.com/itsEliasOG/upanddown` (privat), Branch `main`
-- Nach jeder fertigen Stufe ein Commit. Nur committen oder pushen, wenn Elias es möchte.
+- Nur committen oder pushen, wenn Elias es möchte.
 - Wenn Elias vom Handy arbeitet (Cloud-Sitzung), liegt der Code in einer Kopie des Repos. Erinnere Elias daran, am Mac `git pull` auszuführen, um Änderungen zu holen.
 
 ## Stand
 
-- Repo mit GitHub verbunden, `PLAN.md` angelegt.
-- Elias hat noch nicht mit Stufe 0 (Setup) angefangen. Aktualisiere diesen Abschnitt, wenn sich das ändert.
+- Repo mit GitHub verbunden. `PLAN.md` wurde auf Elias' Wunsch gelöscht.
+- Noch kein Code geschrieben. Aktualisiere diesen Abschnitt, wenn sich das ändert.
