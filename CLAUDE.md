@@ -37,4 +37,5 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 ## Stand
 
 - Repo mit GitHub verbunden. `PLAN.md` wurde auf Elias' Wunsch gelöscht.
-- Noch kein Code geschrieben. Aktualisiere diesen Abschnitt, wenn sich das ändert.
+- Erste Übungen in `visualizer.py`: Funktionen mit `return`, Rückgabewerte auffangen, `input`, `int`, `if`/`else`. Hat lange gebraucht zu verstehen, dass eine Funktion nichts speichert (Bild: Maschine, nicht Kiste) und dass man Rückgabewerte mit `name = ...` auffangen muss.
+
