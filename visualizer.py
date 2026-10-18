@@ -6,16 +6,12 @@ play = True
 fenster = pygame.display.set_mode((800, 600))
 
 while play == True:
+
     aktion = pygame.event.get()
-    if aktion != []:
-        print(aktion)
-    
+    for Aktion in aktion:
+        if Aktion.type == pygame.QUIT:
+            play = False
 
-
-
-
-#if fenster == True:
- #       pygame.display.set_mode((800, 600))
 
 
 
@@ -35,3 +31,5 @@ print ([1,2,3]* 2)
 nons = np.array([1,2,3])* 2 
 
 print(nons)
+
+pygame.quit()
