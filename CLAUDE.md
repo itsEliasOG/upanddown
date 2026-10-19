@@ -65,9 +65,14 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Erkannt: Nach Schleifenende laufen jetzt die `print`s unten, weil Python dort ankommt.
 - Elias reagiert frustriert (auch mal mit Schimpfwörtern), wenn zu viele Schritte auf einmal kommen oder er lange festhängt. Dann kurz und direkt werden, eine Sache zur Zeit, und bei „sag es“ die Ursache nennen (ohne fertigen Code).
 
+### 19.10.2026: Aufräumen angefangen (gepusht)
+
+- Elias hat Kommentare ergänzt (`#Fenster bauen`, wofür pygame und numpy da sind).
+- `def Balken` und die fünf Aufrufe stehen jetzt **über** der Schleife. Aber: Die alte Kopie unter der Schleife ist noch da (doppelt).
+
 ### Hier geht es weiter
 
-- Aktueller Code in `visualizer.py`: Fenster über der Schleife, `while play == True:`, `for Aktion in aktion:`, `if Aktion.type == pygame.QUIT: play = False`. `pygame.quit()` steht ganz am Dateiende (nach `Balken` und den numpy-Testzeilen; besser direkt unter die Schleife).
-- Kleinigkeiten zum Aufräumen: Variable `Aktion` vs. `aktion` verwirrend (Vorschlag: `brief`). `def Balken` gehört über die Schleife. Numpy-Testzeilen können weg.
-- Offen: `Balken` wird fünfmal aufgerufen. Erklärt wurde: einmal aufrufen (`ergebnis = Balken(80, 2, 2, 3, 4)`), dann per `ergebnis[0]` usw. auslesen. Elias korrigiert das selbst.
+- Aktueller Code in `visualizer.py`: Fenster über der Schleife, `while play == True:`, `for Aktion in aktion:`, `if Aktion.type == pygame.QUIT: play = False`. `pygame.quit()` steht ganz am Dateiende (nach der alten `Balken`-Kopie und den numpy-Testzeilen; besser direkt unter die Schleife).
+- Kleinigkeiten zum Aufräumen: Doppeltes `def Balken` + Aufrufe unter der Schleife kann weg. Variable `Aktion` vs. `aktion` verwirrend (Vorschlag: `brief`). Numpy-Testzeilen können weg.
+- Offen: `Balken` wird immer noch fünfmal aufgerufen. Erklärt wurde: einmal aufrufen (`ergebnis = Balken(80, 2, 2, 3, 4)`), dann per `ergebnis[0]` usw. auslesen. Elias korrigiert das selbst.
 - Nächster Schritt: etwas ins Fenster zeichnen. Erst fragen, was man dafür braucht. Dann Hintergrund füllen, ein Rechteck zeichnen (`pygame.draw.rect`) und `pygame.display.flip()` in die Schleife (erklären: erst wird unsichtbar gemalt, `flip` zeigt es an).
