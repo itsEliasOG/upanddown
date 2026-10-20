@@ -70,9 +70,22 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Elias hat Kommentare ergänzt (`#Fenster bauen`, wofür pygame und numpy da sind).
 - `def Balken` und die fünf Aufrufe stehen jetzt **über** der Schleife. Aber: Die alte Kopie unter der Schleife ist noch da (doppelt).
 
+### Sitzung 19.–20.10.2026: Erster Balken gezeichnet
+
+- `pygame.draw.rect(fläche, farbe, (x, y, breite, höhe))` gelernt. Selbst erkannt: Bei allen `pygame.draw`-Befehlen steht zuerst, **wo** gemalt wird (`fenster`).
+- Farbe als RGB-Tupel `(r, g, b)`, 0–255. Tupel nochmal erklärt (mehrere Werte als **ein** Teil, runde Klammern).
+- Missverständnis geklärt: Elias dachte, `y = Balken(0, 0, 300, 0, 0)` gibt nur die 300 zurück. Mit `print(y)` selbst gesehen, dass das ganze Tupel rauskommt (Maschine schaut nicht auf den Namen links vom `=`). `Balken` ist darum überflüssig; Werte jetzt direkt gesetzt (`x = 0` usw.).
+- `pygame.display.flip()` mit Bild **Vorhang/unsichtbare Leinwand** erklärt. Klammern = „jetzt ausführen“. Begriffe: Bibliothek/Modul (`pygame`), Untermodul (`display`), Funktion (`flip`).
+- Code-Aufbau selbst zusammengefasst: oben Vorbereitung (einmal), in der Schleife das, was ständig passiert, unten das nach Schleifenende.
+- Koordinaten: `(0, 0)` oben links, `y` zählt nach unten. Selbst auf `y = 720 - höhe` gekommen, damit der Balken unten steht.
+- Fenster jetzt 1280 × 720 (Mac nutzt in pygame 1470 × 956, Retina echt 2560 × 1664).
+- Werte überschreiben: `y + 1` allein und `yupdate = y + 1` speichern nichts Dauerhaftes. Mit Beispiel `zahl = zahl + 1` verstanden. Jetzt wächst der Balken mit `höhe = höhe + 0.1` und `y = 720 - höhe` in der Schleife nach oben. Selbst verstanden, warum er erst nach unten wuchs (`y` wurde nur einmal oben berechnet).
+- Elias testet manchmal absichtlich, ob ich die Lösung 1:1 verrate (z. B. eine nötige Zeile weglassen und „und dann“ fragen). Dabei bleiben: Hinweise, keine fertige Lösung.
+- Run-Befehl: `.venv/bin/python visualizer.py` oder Ctrl+F5 in VS Code.
+
 ### Hier geht es weiter
 
-- Aktueller Code in `visualizer.py`: Fenster über der Schleife, `while play == True:`, `for Aktion in aktion:`, `if Aktion.type == pygame.QUIT: play = False`. `pygame.quit()` steht ganz am Dateiende (nach der alten `Balken`-Kopie und den numpy-Testzeilen; besser direkt unter die Schleife).
-- Kleinigkeiten zum Aufräumen: Doppeltes `def Balken` + Aufrufe unter der Schleife kann weg. Variable `Aktion` vs. `aktion` verwirrend (Vorschlag: `brief`). Numpy-Testzeilen können weg.
-- Offen: `Balken` wird immer noch fünfmal aufgerufen. Erklärt wurde: einmal aufrufen (`ergebnis = Balken(80, 2, 2, 3, 4)`), dann per `ergebnis[0]` usw. auslesen. Elias korrigiert das selbst.
-- Nächster Schritt: etwas ins Fenster zeichnen. Erst fragen, was man dafür braucht. Dann Hintergrund füllen, ein Rechteck zeichnen (`pygame.draw.rect`) und `pygame.display.flip()` in die Schleife (erklären: erst wird unsichtbar gemalt, `flip` zeigt es an).
+- Aktueller Code in `visualizer.py`: Fenster 1280 × 720, Balkenwerte oben (`farbe`, `breite`, `höhe`, `x`, `y = 720 - höhe`), in der Schleife `draw.rect`, `y = 720 - höhe`, `höhe = höhe + 0.1`, `flip()`, dann Events. `pygame.quit()` am Dateiende.
+- Offene Experiment-Frage an Elias: Was passiert, wenn der Balken **kleiner** wird (`- 0.1`)? Erst raten lassen. (Antwort: Der alte, größere Balken bleibt sichtbar, weil nie gelöscht wird.) Dann fragen, wie man das lösen könnte → Hintergrund jedes Mal neu füllen mit `fenster.fill(...)` vor dem Malen.
+- Danach: Balken stoppen, wenn er oben ankommt (`if`), oder mehrere Balken nebeneinander (Funktion, die einen Balken **malt**, oder `for`-Schleife mit `x`).
+- Aufräumen: alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg.
