@@ -18,6 +18,8 @@ breite = 100
 höhe = 352
 x = 0
 y = 720 - höhe
+#(0, 0) ist oben links, y zählt nach unten. y ist die obere Kante vom Balken.
+#Fensterhöhe (720) minus Balkenhöhe = Balken steht genau unten auf dem Boden.
 
 
 
