@@ -5,6 +5,8 @@ pygame.init()#pygame MODUL init ist die FUNKTION
 #Fenster bauen 
 play = True
 fenster = pygame.display.set_mode((1280, 720))#Max Macbook (1470 x 956 - Menüleiste Retina )
+bz = True #gezeichneter Balken
+
 
 #alter Balken
 def Balken(farbe,x,y,höhe,breite):
@@ -15,7 +17,7 @@ def Balken(farbe,x,y,höhe,breite):
 #Bauplan für den Balken
 farbe = (100, 0, 225) #Farbe ist ein Tuple der aus mehreren Zahlen zusammengefügt wird mit ()
 breite = 100
-höhe = 352
+höhe = 200
 x = 0
 y = 720 - höhe
 #(0, 0) ist oben links, y zählt nach unten. y ist die obere Kante vom Balken.
@@ -25,13 +27,19 @@ y = 720 - höhe
 
 
 #Meine aktive Schleife (live das was man sehen soll)
-while play == True:
+while play == True:#
 
     pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
     y = 720 - höhe
-    höhe = höhe + 0.1
-
+    for i in range(20):
+        höhe = höhe + 0.1
+    for ii in range(19):
+        höhe = höhe - 0.1
+    print(y,höhe)
     pygame.display.flip()
+    fenster.fill((0,0,0))
+            #Nach jedem gezeichneten Balken das Fenster übermalen
+
     
     
     

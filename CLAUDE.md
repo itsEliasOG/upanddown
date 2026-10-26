@@ -83,9 +83,19 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Elias testet manchmal absichtlich, ob ich die Lösung 1:1 verrate (z. B. eine nötige Zeile weglassen und „und dann“ fragen). Dabei bleiben: Hinweise, keine fertige Lösung.
 - Run-Befehl: `.venv/bin/python visualizer.py` oder Ctrl+F5 in VS Code.
 
+### Sitzung 24.10.2026: Hintergrund neu malen, hoch und runter
+
+- Experiment `- 0.1`: Elias sah keine Änderung. Erst dachte er, `+` und `-` gleichen sich aus. Geklärt: Die Unterkante (`y + höhe`) bleibt gleich, die Oberkante wandert nach unten, der Balken schrumpft also wirklich. Mit dem Bild **Papier ohne Radiergummi** selbst erkannt: Der alte, größere Balken wird nie gelöscht, der neue liegt darin.
+- Gelernt: In pygame kann man nichts „löschen“, nur drübermalen. `fenster.fill((0, 0, 0))` füllt das ganze Fenster. Doppelte Klammern erklärt (außen Funktion, innen Farb-Tupel; Komma trennt Eingaben). Elias fragte, ob das nicht CPU-lastig ist: Nein, jedes Bild komplett neu malen ist normal. Der echte CPU-Fresser ist die ungebremste Schleife plus `print` in jedem Durchlauf (später `pygame.time.Clock` / `tick`).
+- Fehler selbst gefixt: eine innere `while bz == True:` ohne Ausgang, dadurch kein `flip()`/keine Events, Fenster ging nicht auf.
+- Elias hat selbst `for i in range(20)` benutzt (`range` neu). Erst zwei verschachtelte `for`-Schleifen, nach Hinweis auf Einrückung nacheinander gesetzt.
+- Selbst erkannt: Die `for`-Schleifen rechnen alles in einem `while`-Durchlauf durch, gezeichnet wird erst danach, darum sieht man kein Hoch und Runter.
+- Mac-Tasten: Redo ist ⌘ + ⇧ + Z (Shift erklärt).
+
 ### Hier geht es weiter
 
-- Aktueller Code in `visualizer.py`: Fenster 1280 × 720, Balkenwerte oben (`farbe`, `breite`, `höhe`, `x`, `y = 720 - höhe`), in der Schleife `draw.rect`, `y = 720 - höhe`, `höhe = höhe + 0.1`, `flip()`, dann Events. `pygame.quit()` am Dateiende.
-- Offene Experiment-Frage an Elias: Was passiert, wenn der Balken **kleiner** wird (`- 0.1`)? Erst raten lassen. (Antwort: Der alte, größere Balken bleibt sichtbar, weil nie gelöscht wird.) Dann fragen, wie man das lösen könnte → Hintergrund jedes Mal neu füllen mit `fenster.fill(...)` vor dem Malen.
-- Danach: Balken stoppen, wenn er oben ankommt (`if`), oder mehrere Balken nebeneinander (Funktion, die einen Balken **malt**, oder `for`-Schleife mit `x`).
-- Aufräumen: alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg.
+- Aktueller Code in `visualizer.py`: In der `while`-Schleife: `draw.rect`, `y = 720 - höhe`, dann `for i in range(20): höhe + 0.1` und danach `for ii in range(19): höhe - 0.1`, `print(y, höhe)`, `flip()`, `fenster.fill((0,0,0))`, Events. `höhe = 200` oben. Variable `bz = True` oben, wird nur in `if bz == True: flip()` benutzt (bzw. war es; Zweck noch nicht geklärt).
+- **Elias' Plan für nächstes Mal: die Obergrenze bauen.** Also: Balken soll stoppen bzw. umdrehen, wenn er eine bestimmte Höhe erreicht. Ziel dahinter: Balken geht hoch und runter, sichtbar in jedem Bild.
+- Offene Frage an Elias (zuerst stellen): `höhe` pro `while`-Durchlauf nur ein kleines Stück ändern (statt `for`-Schleifen). Woher weiß der Balken, ob er gerade hoch oder runter soll? (Richtung: `if` für die Obergrenze, später eine Variable für die Richtung, z. B. `schritt = 0.1` und bei Grenze umdrehen.) Nicht verraten, erst Elias denken lassen.
+- Danach: Tempo bremsen (`pygame.time.Clock`, `tick(60)`), `print` in der Schleife raus. Später mehrere Balken nebeneinander.
+- Aufräumen: alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg, `bz` klären.
