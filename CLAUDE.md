@@ -99,3 +99,5 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Offene Frage an Elias (zuerst stellen): `höhe` pro `while`-Durchlauf nur ein kleines Stück ändern (statt `for`-Schleifen). Woher weiß der Balken, ob er gerade hoch oder runter soll? (Richtung: `if` für die Obergrenze, später eine Variable für die Richtung, z. B. `schritt = 0.1` und bei Grenze umdrehen.) Nicht verraten, erst Elias denken lassen.
 - Danach: Tempo bremsen (`pygame.time.Clock`, `tick(60)`), `print` in der Schleife raus. Später mehrere Balken nebeneinander.
 - Aufräumen: alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg, `bz` klären.
+
+hallo hallo
