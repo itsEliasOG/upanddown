@@ -3,7 +3,7 @@ import numpy as np #numpy fürs rechnen der ganzen Frequenzen (10000+)
 pygame.init()#pygame MODUL init ist die FUNKTION 
 
 #Fenster bauen 
-play = True
+play = True #True False sind Boolean
 fenster = pygame.display.set_mode((1280, 720))#Max Macbook (1470 x 956 - Menüleiste Retina )
 bz = True #gezeichneter Balken
 
@@ -20,6 +20,19 @@ breite = 100
 höhe = 200
 x = 0
 y = 720 - höhe
+richtung = True
+
+while höhe > 0:
+    print(höhe, "dj")
+    if richtung == True:
+        höhe = höhe + 0.1
+    elif höhe >= 1280:
+        höhe = höhe - 1280
+        richtung = False 
+    elif richtung == False:
+        print(höhe, "Final")
+        
+        
 #(0, 0) ist oben links, y zählt nach unten. y ist die obere Kante vom Balken.
 #Fensterhöhe (720) minus Balkenhöhe = Balken steht genau unten auf dem Boden.
 
@@ -27,15 +40,15 @@ y = 720 - höhe
 
 
 #Meine aktive Schleife (live das was man sehen soll)
-while play == True:#
+while play == True:
 
     pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
     y = 720 - höhe
     for i in range(20):
-        höhe = höhe + 0.1
-    for ii in range(19):
-        höhe = höhe - 0.1
-    print(y,höhe)
+        richtung
+    #for ii in range(19):
+        #richtung
+    #print(y,höhe)
     pygame.display.flip()
     fenster.fill((0,0,0))
             #Nach jedem gezeichneten Balken das Fenster übermalen
