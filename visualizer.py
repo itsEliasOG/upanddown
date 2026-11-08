@@ -23,12 +23,12 @@ y = 720 - höhe
 richtung = True
 
 while höhe > 0:
-    print(höhe, "dj")
+    print(höhe)
     if richtung == True:
-        höhe = höhe + 0.1
-    elif höhe >= 1280:
-        höhe = höhe - 1280
-        richtung = False 
+        höhe = höhe + 0.1 
+        print("höhe", "DJ")
+        if höhe >= 1280:
+            höhe = höhe - 1280
     elif richtung == False:
         print(höhe, "Final")
         
