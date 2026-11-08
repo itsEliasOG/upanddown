@@ -25,7 +25,7 @@ richtung = True
 while höhe > 0:
     print(höhe)
     if richtung == True:
-        höhe = höhe + 0.1 
+        höhe = höhe + 1
         print("höhe", "DJ")
         if höhe >= 1280:
             höhe = höhe - 1280
