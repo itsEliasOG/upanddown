@@ -98,10 +98,20 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Verstanden: An der Höhe allein sieht man die Richtung nicht (100 auf dem Weg hoch = 100 auf dem Weg runter). Der Balken „weiß“ nichts, Python merkt sich nur Variablen. Darum eine zweite Variable für die Richtung, die sich nur an den Grenzen ändert.
 - Selbst auf Boolean gekommen (`True`/`False`). Hat `richtung = True` angelegt und zum ersten Mal `elif` benutzt (noch nicht erklärt).
 
+### Sitzung 08.11.2026: `elif`, Grenze und ein Umweg über `def`
+
+- Fehler gelesen: `else höhe >= 1280:` gibt `SyntaxError: expected ':'`, weil nach `else` keine Bedingung stehen darf. Selbst formuliert: `elif` = else + if.
+- Gelernt: Python nimmt nur den **ersten** Zweig, der stimmt. Selbst gefragt, warum er nie zum `elif` kommt. `elif` braucht ein `if` direkt darüber mit gleicher Einrückung (`invalid syntax`, als es im `if`-Block stand).
+- Eigene gute Idee: Die Grenze wird **innerhalb** des Hoch-Zweigs mit einem eigenen `if höhe >= 1280:` geprüft.
+- Selbst erkannt: Die Änderung an `höhe` muss dorthin, wo gezeichnet wird (Game-Loop). Geklärt: nicht in `pygame.draw.rect(...)` hinein, sondern als eigene Zeilen in der Schleife.
+- Umweg: Variablen in `def Balken():` gepackt und `Balken.höhe` benutzt, um alles zusammenzufassen. Ergab `NameError` und `AttributeError: 'function' object has no attribute 'höhe'`. Ursache genannt (Bild **Maschine, nicht Kiste**: bei `def` läuft nichts, danach bleibt nichts übrig). „Kiste“ = Klassen, erst bei mehreren Balken. Auf Elias' Wunsch habe ich das `def` zweimal zurückgebaut (nur rückgängig, keine Logik geschrieben).
+- Mit `print(höhe, "vor der Game-Loop")` die 0 gesehen und zuerst als „kein Wert“ gelesen. Geklärt: 0 ist ein Wert, der Balken ist nur unsichtbar. Selbst die Zeile `höhe = höhe - 1280` gefunden und durch `richtung = False` ersetzt. Selbst verstanden: `höhe` muss über 0 bleiben, damit `while höhe > 0` weiterläuft.
+
 ### Hier geht es weiter
 
-- Aktueller Code in `visualizer.py` (gepusht, Zwischenstand, läuft so nicht): Elias hat eine **zweite `while höhe > 0:`-Schleife über der Game-Loop** gebaut: `if richtung == True: höhe + 0.1`, `elif höhe >= 1280: höhe - 1280, richtung = False`, `elif richtung == False: print(...)`. Probleme (Elias selbst finden lassen!): Diese Schleife endet nie (`richtung` bleibt `True`, erstes `if` greift immer, `elif`-Grenze wird nie geprüft), darum geht das Fenster nicht auf. Außerdem: Grenze 1280 ist die Fensterbreite, nicht die Höhe (720); `höhe - 1280` setzt auf 0 statt umzudrehen; der Runter-Zweig ändert `höhe` nicht.
-- In der Game-Loop stehen noch `for i in range(20): richtung` (tut nichts) und auskommentierte Reste.
-- Nächster Schritt (erst fragen: „Was passiert, wenn du startest, und warum?“): Die Richtungslogik gehört **in** die Game-Loop (pro Bild ein Schritt), nicht in eine eigene Schleife davor. Dann `if`/`else` nach `richtung`, danach die Grenzen (oben z. B. 600, unten z. B. 50) mit Umdrehen. `elif` kurz erklären.
-- Danach: Tempo bremsen (`pygame.time.Clock`, `tick(60)`), `print` in der Schleife raus. Später mehrere Balken nebeneinander.
-- Aufräumen: alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg, `bz` klären.
+- Aktueller Code in `visualizer.py` (gepusht, Zwischenstand): Weiterhin eine eigene `while höhe > 0:`-Schleife **über** der Game-Loop: `if richtung == True:` → `höhe + 0.01`, darin `if höhe >= 1280: richtung = False`; `elif richtung == False: print(höhe, "Final")`. Darunter `print(höhe, "vor der Game-Loop")`. In der Game-Loop steht noch `for i in range(20): richtung` (tut nichts).
+- Probleme (Elias selbst finden lassen!): Sobald `richtung` `False` ist, ändert der `elif`-Zweig `höhe` nicht mehr, die Schleife endet also nie und das Fenster reagiert nicht. Die Grenze 1280 ist die Fensterbreite, nicht die Höhe (720).
+- Offene Fragen an Elias (zuerst stellen): 1. „Was steht jetzt im Terminal, und was macht der Zweig `elif richtung == False:` mit `höhe`?“ 2. „Wenn die `while`-Schleife in der Game-Loop steht: Wann kommt Python bei `flip()` an, und wie viele Bilder siehst du?“ (Gleiches Problem wie am 24.10. mit `while bz == True:`.)
+- Nächster Schritt: Runter-Zweig macht `höhe` kleiner. Dann keine eigene `while`-Schleife mehr, sondern die Logik **in** die Game-Loop (pro Bild ein Schritt), mit Grenze oben und unten (z. B. 600 und 50).
+- Danach: Tempo bremsen (`pygame.time.Clock`, `tick(60)`), `print`s in der Schleife raus. Später mehrere Balken nebeneinander.
+- Aufräumen: auskommentierte alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg, `bz` klären.

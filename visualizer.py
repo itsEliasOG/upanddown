@@ -9,8 +9,8 @@ bz = True #gezeichneter Balken
 
 
 #alter Balken
-def Balken(farbe,x,y,höhe,breite):
-    return farbe,x,y,höhe,breite
+#def Balken(farbe,x,y,höhe,breite):
+#   return farbe,x,y,höhe,breite
 
 
 
@@ -22,13 +22,13 @@ x = 0
 y = 720 - höhe
 richtung = True
 
+
 while höhe > 0:
-    print(höhe)
     if richtung == True:
-        höhe = höhe + 1
+        höhe = höhe + 0.01
         print("höhe", "DJ")
         if höhe >= 1280:
-            höhe = höhe - 1280
+            richtung = False
     elif richtung == False:
         print(höhe, "Final")
         
@@ -40,6 +40,7 @@ while höhe > 0:
 
 
 #Meine aktive Schleife (live das was man sehen soll)
+print(höhe, "vor der Game-Loop")
 while play == True:
 
     pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
@@ -60,6 +61,11 @@ while play == True:
     for Aktion in aktion:
         if Aktion.type == pygame.QUIT:
             play = False
+            
+
+
+
+
 
 
 
