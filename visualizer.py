@@ -8,10 +8,6 @@ fenster = pygame.display.set_mode((1280, 720))#Max Macbook (1470 x 956 - Menüle
 bz = True #gezeichneter Balken
 
 
-#alter Balken
-#def Balken(farbe,x,y,höhe,breite):
-#   return farbe,x,y,höhe,breite
-
 
 
 #Bauplan für den Balken
@@ -22,17 +18,7 @@ x = 0
 y = 720 - höhe
 richtung = True
 
-
-while höhe > 0:
-    if richtung == True:
-        höhe = höhe + 0.01
-        print("höhe", "DJ")
-        if höhe >= 1280:
-            richtung = False
-    elif richtung == False:
-        print(höhe, "Final")
-        
-        
+      
 #(0, 0) ist oben links, y zählt nach unten. y ist die obere Kante vom Balken.
 #Fensterhöhe (720) minus Balkenhöhe = Balken steht genau unten auf dem Boden.
 
@@ -44,15 +30,30 @@ print(höhe, "vor der Game-Loop")
 while play == True:
 
     pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
-    y = 720 - höhe
-    for i in range(20):
-        richtung
-    #for ii in range(19):
-        #richtung
-    #print(y,höhe)
     pygame.display.flip()
-    fenster.fill((0,0,0))
-            #Nach jedem gezeichneten Balken das Fenster übermalen
+
+    if richtung == True: #Hier kommt höhe = 200 an
+        höhe = höhe + 1
+        höhe, #print(höhe, "HÖHE")
+        y - höhe 
+        print(y, "Y")
+
+        pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
+
+        pygame.display.flip()
+        fenster.fill((0,0,0)) #Nach jedem gezeichneten Balken das Fenster übermalen
+
+            
+        #print(höhe)
+
+
+        if höhe >= 1280:
+            richtung = False
+
+
+        elif richtung == False:
+            print(höhe, "Final")
+    
 
     
     

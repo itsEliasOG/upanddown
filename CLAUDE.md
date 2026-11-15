@@ -19,7 +19,7 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Antworte auf **Deutsch**, in kurzen, einfachen Sätzen.
 - Kleine Schritte: lieber eine Sache erklären als zehn auf einmal.
 - Elias schreibt oft per Spracheingabe, daher sind Sätze manchmal unvollständig oder Wörter falsch erkannt. Frag kurz nach, wenn etwas unklar ist.
-- Elias ist nicht doof, wenn etwas nicht klappt. Bleib freundlich und ermutigend.
+- Elias ist nicht doof, wenn etwas nicht klappt sei faktisch und nicht fake ermutigend 
 
 ## Technik (Standardwerte, solange Elias nichts anderes sagt)
 
@@ -107,11 +107,19 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Umweg: Variablen in `def Balken():` gepackt und `Balken.höhe` benutzt, um alles zusammenzufassen. Ergab `NameError` und `AttributeError: 'function' object has no attribute 'höhe'`. Ursache genannt (Bild **Maschine, nicht Kiste**: bei `def` läuft nichts, danach bleibt nichts übrig). „Kiste“ = Klassen, erst bei mehreren Balken. Auf Elias' Wunsch habe ich das `def` zweimal zurückgebaut (nur rückgängig, keine Logik geschrieben).
 - Mit `print(höhe, "vor der Game-Loop")` die 0 gesehen und zuerst als „kein Wert“ gelesen. Geklärt: 0 ist ein Wert, der Balken ist nur unsichtbar. Selbst die Zeile `höhe = höhe - 1280` gefunden und durch `richtung = False` ersetzt. Selbst verstanden: `höhe` muss über 0 bleiben, damit `while höhe > 0` weiterläuft.
 
+### Sitzung 10.11.2026: Terminal-Puffer und innere Schleife
+
+- Elias sah nur die `print`s von `"Final"` und dachte, die Zeile mit `"DJ"` läuft nie. Geklärt: Sie läuft, aber das Terminal von VS Code behält nur etwa die letzten 1000 Zeilen. Der scheinbare Start bei 1269 ist nur die älteste noch sichtbare Zeile, Python beginnt bei 200.
+- Elias weiß laut eigener Aussage, dass die Schleife nicht endet, solange `höhe` im `False`-Zweig gleich bleibt. Das `print` dort ist nur als Feedback gedacht.
+- `for i in range(20): richtung` wurde gelöscht (Rest vom 24.10., tat nichts).
+- Elias will vieles allein lösen („Lass mich das selber lösen“, „ich mache das gleich“). Dann nicht weiterfragen, sondern warten, bis Elias sich meldet.
+
 ### Hier geht es weiter
 
-- Aktueller Code in `visualizer.py` (gepusht, Zwischenstand): Weiterhin eine eigene `while höhe > 0:`-Schleife **über** der Game-Loop: `if richtung == True:` → `höhe + 0.01`, darin `if höhe >= 1280: richtung = False`; `elif richtung == False: print(höhe, "Final")`. Darunter `print(höhe, "vor der Game-Loop")`. In der Game-Loop steht noch `for i in range(20): richtung` (tut nichts).
-- Probleme (Elias selbst finden lassen!): Sobald `richtung` `False` ist, ändert der `elif`-Zweig `höhe` nicht mehr, die Schleife endet also nie und das Fenster reagiert nicht. Die Grenze 1280 ist die Fensterbreite, nicht die Höhe (720).
-- Offene Fragen an Elias (zuerst stellen): 1. „Was steht jetzt im Terminal, und was macht der Zweig `elif richtung == False:` mit `höhe`?“ 2. „Wenn die `while`-Schleife in der Game-Loop steht: Wann kommt Python bei `flip()` an, und wie viele Bilder siehst du?“ (Gleiches Problem wie am 24.10. mit `while bz == True:`.)
-- Nächster Schritt: Runter-Zweig macht `höhe` kleiner. Dann keine eigene `while`-Schleife mehr, sondern die Logik **in** die Game-Loop (pro Bild ein Schritt), mit Grenze oben und unten (z. B. 600 und 50).
+- Aktueller Code in `visualizer.py` (noch nicht committet): Die `while höhe > 0:`-Schleife steht jetzt **in** der Game-Loop, mit `flip()` und `fill()` im Hoch-Zweig. `pygame.draw.rect(...)` steht über dieser inneren Schleife. `y = 720 - höhe` steht nicht mehr in der Game-Loop.
+- Aktuelles Problem: Es geht kein Fenster auf. Ursache (Elias selbst finden lassen!): Die innere Schleife endet nie, Python erreicht `pygame.event.get()` also nicht. Gleiches Problem wie am 24.10. mit `while bz == True:`.
+- Offene Frage an Elias (zuerst stellen): „Python kommt in die innere Schleife. Wann kommt es von dort jemals bei `pygame.event.get()` an?“
+- Weitere Probleme (Elias selbst finden lassen!): `draw.rect` läuft nicht bei jedem Schritt der inneren Schleife, und nach `flip()` kommt gleich `fill()`. Ohne `y = 720 - höhe` in der Schleife wächst der Balken nach unten statt nach oben. Die Grenze 1280 ist die Fensterbreite, nicht die Höhe (720).
+- Nächster Schritt: Runter-Zweig macht `höhe` kleiner. Dann keine eigene innere `while`-Schleife mehr, sondern die Logik direkt in der Game-Loop (pro Bild ein Schritt), mit Grenze oben und unten (z. B. 600 und 50).
 - Danach: Tempo bremsen (`pygame.time.Clock`, `tick(60)`), `print`s in der Schleife raus. Später mehrere Balken nebeneinander.
 - Aufräumen: auskommentierte alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg, `bz` klären.
