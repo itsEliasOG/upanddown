@@ -114,12 +114,22 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - `for i in range(20): richtung` wurde gelöscht (Rest vom 24.10., tat nichts).
 - Elias will vieles allein lösen („Lass mich das selber lösen“, „ich mache das gleich“). Dann nicht weiterfragen, sondern warten, bis Elias sich meldet.
 
+### Sitzung 13.11.2026: Innere Schleife raus
+
+- Stil-Wunsch (in den Regeln oben ergänzt): sachlich bleiben, nicht künstlich ermutigen.
+- `flip()` nochmal erklärt (Bild **Vorhang**). Was nach `flip()` gemalt wird, sieht man erst beim nächsten `flip()`.
+- Kein Fenster: Ursache nach Nachfrage genannt. Die innere `while höhe > 0:` endet nie, Python erreicht `pygame.event.get()` nie, und ohne geleerten Briefkasten zeigt der Mac kein Fenster.
+- Elias fragte, ob man `event.get()` in die innere Schleife stecken könnte. Antwort: Fenster ginge auf, aber das X würde nicht schließen, weil `play` nur oben in der Game-Loop geprüft wird (selbst finden lassen, noch offen).
+- `for Aktion in aktion` nochmal erklärt (Briefe einzeln vom Stapel, `.type` geht nur am einzelnen Brief).
+- Missverständnis: Elias dachte, ohne innere Schleife läuft das `if` nur einmal. Mit „Game-Loop = Zeile `while play == True:` plus alles Eingerückte darunter“ selbst verstanden: Alles darin läuft immer wieder, das ist die einzige Schleife, die man braucht. Danach die innere Schleife selbst entfernt, das Fenster geht wieder auf.
+- Balken wächst nicht sichtbar: Elias dachte, `höhe` verschiebt die Oberkante. Geklärt: Oberkante ist immer `y`, der Balken geht ab `y` um `höhe` nach unten. Zeile `y = 720 - höhe` steht nur über der Schleife, also wächst der Balken unten aus dem Fenster raus. 720 = Fensterhöhe = Boden.
+
 ### Hier geht es weiter
 
-- Aktueller Code in `visualizer.py` (noch nicht committet): Die `while höhe > 0:`-Schleife steht jetzt **in** der Game-Loop, mit `flip()` und `fill()` im Hoch-Zweig. `pygame.draw.rect(...)` steht über dieser inneren Schleife. `y = 720 - höhe` steht nicht mehr in der Game-Loop.
-- Aktuelles Problem: Es geht kein Fenster auf. Ursache (Elias selbst finden lassen!): Die innere Schleife endet nie, Python erreicht `pygame.event.get()` also nicht. Gleiches Problem wie am 24.10. mit `while bz == True:`.
-- Offene Frage an Elias (zuerst stellen): „Python kommt in die innere Schleife. Wann kommt es von dort jemals bei `pygame.event.get()` an?“
-- Weitere Probleme (Elias selbst finden lassen!): `draw.rect` läuft nicht bei jedem Schritt der inneren Schleife, und nach `flip()` kommt gleich `fill()`. Ohne `y = 720 - höhe` in der Schleife wächst der Balken nach unten statt nach oben. Die Grenze 1280 ist die Fensterbreite, nicht die Höhe (720).
-- Nächster Schritt: Runter-Zweig macht `höhe` kleiner. Dann keine eigene innere `while`-Schleife mehr, sondern die Logik direkt in der Game-Loop (pro Bild ein Schritt), mit Grenze oben und unten (z. B. 600 und 50).
+- Aktueller Code in `visualizer.py` (committet als „Quick fixes“): Keine innere Schleife mehr. In der Game-Loop: `draw.rect` + `flip()`, dann `if richtung == True:` mit `höhe = höhe + 1`, dann die Zeilen `höhe,` und `y - höhe` (beide tun nichts), `print(y, "Y")`, nochmal `draw.rect` + `flip()` + `fill()`, dann `if höhe >= 1280: richtung = False`, darunter `elif richtung == False:` **im** Hoch-Zweig (gehört zum inneren `if`).
+- Aktuelles Problem: Balken wächst nicht sichtbar. `y - höhe` rechnet, speichert aber nichts (gleicher Fehler wie am 20.10. mit `y + 1`). Außerdem ist die Rechnung falsch, richtig wäre `720 - höhe`. Elias selbst finden lassen!
+- Offene Frage an Elias (zuerst stellen): „Was zeigt `print(y, "Y")` im Terminal, und warum ändert sich die Zahl nicht?“
+- Weitere Probleme (Elias selbst finden lassen!): Es wird pro Durchlauf zweimal gezeichnet und zweimal `flip()` aufgerufen. `elif richtung == False:` steht falsch eingerückt. Die Grenze 1280 ist die Fensterbreite, nicht die Höhe (720).
+- Nächster Schritt: Runter-Zweig macht `höhe` kleiner, mit Grenze oben und unten (z. B. 600 und 50).
 - Danach: Tempo bremsen (`pygame.time.Clock`, `tick(60)`), `print`s in der Schleife raus. Später mehrere Balken nebeneinander.
 - Aufräumen: auskommentierte alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg, `bz` klären.
