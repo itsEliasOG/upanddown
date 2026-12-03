@@ -12,11 +12,15 @@ bz = True #gezeichneter Balken
 
 
 #Bauplan für den Balken
-farbe = (100, 0, 225) #Farbe ist ein Tuple der aus mehreren Zahlen zusammengefügt wird mit ()
+lila = (150, 0, 255) #Farbe ist ein Tuple der aus mehreren Zahlen zusammengefügt wird mit ()
+magenta= (255, 0, 255)
+gelb = (255, 255, 0)
 breite = 100
 höhe = 200
 x = 0
+xn = x + 300
 y = 720 - höhe
+yn = 720 - höhe 
 richtung = True
 multi = 1 # Gibt die Anzahl der Schritte an, 1x n, 2x = dopelt 3x = dreifach usw.
 
@@ -31,23 +35,30 @@ multi = 1 # Gibt die Anzahl der Schritte an, 1x n, 2x = dopelt 3x = dreifach usw
 print(höhe, "vor der Game-Loop")
 while play == True:
 
-    pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
+    pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
+    pygame.draw.rect(fenster, gelb, (xn , y, breite, höhe))
     pygame.display.flip()
 
     if richtung == True: #Hier kommt höhe = 200 an
-        if y != 0 or y < 0 :
+        if y != 0 or y < 0:
 
             höhe = höhe + multi 
             y = y - multi
 
             print(y, "Y", höhe, "HÖHE ")
-            pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
+            if y == 0:
+                print("LIMIT")
+                
+            pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
+            pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
+            
             
             pygame.display.flip()
             fenster.fill((0,0,0)) 
             
 
-        pygame.draw.rect(fenster, farbe, (x, y, breite, höhe))
+        pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
+        pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
 
         pygame.display.flip()
         fenster.fill((0,0,0)) #Nach jedem gezeichneten Balken das Fenster übermalen
