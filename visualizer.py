@@ -20,7 +20,6 @@ höhe = 200
 x = 0
 xn = x + 300
 y = 720 - höhe
-yn = 720 - höhe 
 richtung = True
 multi = 1 # Gibt die Anzahl der Schritte an, 1x n, 2x = dopelt 3x = dreifach usw.
 
@@ -50,7 +49,7 @@ while play == True:
                 print("LIMIT")
                 
             pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
-            pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
+            pygame.draw.rect(fenster, gelb, (xn , y, breite, höhe))
             
             
             pygame.display.flip()
@@ -58,7 +57,7 @@ while play == True:
             
 
         pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
-        pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
+        pygame.draw.rect(fenster, gelb, (xn , y, breite, höhe))
 
         pygame.display.flip()
         fenster.fill((0,0,0)) #Nach jedem gezeichneten Balken das Fenster übermalen
