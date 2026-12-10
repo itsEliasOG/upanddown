@@ -20,9 +20,11 @@ höhe = 200
 x = 0
 xn = x + 300
 y = 720 - höhe
+yn = y
 richtung = True
 multi = 1 # Gibt die Anzahl der Schritte an, 1x n, 2x = dopelt 3x = dreifach usw.
-
+multin = 2
+höhen = höhe 
       
 #(0, 0) ist oben links, y zählt nach unten. y ist die obere Kante vom Balken.
 #Fensterhöhe (720) minus Balkenhöhe = Balken steht genau unten auf dem Boden.
@@ -35,21 +37,27 @@ print(höhe, "vor der Game-Loop")
 while play == True:
 
     pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
-    pygame.draw.rect(fenster, gelb, (xn , y, breite, höhe))
+    pygame.draw.rect(fenster, gelb, (xn, yn, breite, höhe))
     pygame.display.flip()
 
     if richtung == True: #Hier kommt höhe = 200 an
         if y != 0 or y < 0:
 
+  
             höhe = höhe + multi 
+            höhen = höhe + multin
+            yn = y
             y = y - multi
+            yn = y - multin
 
-            print(y, "Y", höhe, "HÖHE ")
+            print(yn, "Y", höhe, "HÖHE ")
             if y == 0:
-                print("LIMIT")
+                print("LIMIT+y", yn, "yn")
+            if yn == 0:
+                print("LIMIT+yn")
                 
             pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
-            pygame.draw.rect(fenster, gelb, (xn , y, breite, höhe))
+            pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
             
             
             pygame.display.flip()
@@ -57,7 +65,7 @@ while play == True:
             
 
         pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
-        pygame.draw.rect(fenster, gelb, (xn , y, breite, höhe))
+        pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
 
         pygame.display.flip()
         fenster.fill((0,0,0)) #Nach jedem gezeichneten Balken das Fenster übermalen
