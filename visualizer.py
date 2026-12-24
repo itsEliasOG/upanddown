@@ -9,26 +9,18 @@ bz = True #gezeichneter Balken
 
 
 
-
-
 #Bauplan für den Balken
 höhe_array = [200, 250, 300, 350, 400, 450, 500]
 
 lila = (150, 0, 255) #Farbe ist ein Tuple der aus mehreren Zahlen zusammengefügt wird mit ()
 magenta= (255, 0, 255)
 gelb = (255, 255, 0)
-
 breite = 100
-höhe = 200
+
 x = 0
-xn = x + 300
-y = 720 - höhe
-yn = y
 richtung = True
 multi = 1 # Gibt die Anzahl der Schritte an, 1x n, 2x = dopelt 3x = dreifach usw.
-multin = 2
-höhen = höhe #also 1:1 Höhe unter anderem Namen
-#abstand = X von Balken i +300
+
       
 #(0, 0) ist oben links, y zählt nach unten. y ist die obere Kante vom Balken.
 #Fensterhöhe (720) minus Balkenhöhe = Balken steht genau unten auf dem Boden.
@@ -37,56 +29,47 @@ höhen = höhe #also 1:1 Höhe unter anderem Namen
 
 
 #Meine aktive Schleife (live das was man sehen soll)
-print(höhe, "vor der Game-Loop")
+print("vor der Game-Loop")
 while play == True:
 
-    for i in range(0,1):
-        BLOCK = pygame.draw.rect(fenster, lila, (x, y, breite, höhe_array[1]))
-        pygame.draw.rect(fenster, gelb, (xn, yn, breite, höhe_array[2]))
-        print (BLOCK)
+    for i in range(0,6):        
+        #print (höhe_array[i])
+        y = 720 - höhe_array[i]
+        pygame.draw.rect(fenster, lila, (i * 150, y, breite, höhe_array[i]))
 
-        pygame.display.flip()
+        if i >= 1:                 
+            x = x + 100
+
+            
         if richtung == True: #Hier kommt höhe = 200 an
             if y != 0 or y < 0:
 
   
-                höhe = höhe + multi #wachsen des lilanen Balkens
-                höhen = höhen + multin #wachsen des gelben Balkens
-
-                #ALL DAS + 3 Zeilen für gleichbleiben des Bodens
-                y = y - multi
-                yn = yn - multin
-
-                #print(yn, "Y", höhe, "HÖHE ")
-                #if y == 0:
-                #    print("LIMIT+y", yn, "yn")
-                #if yn == 0:
-                #    print("LIMIT+yn")
-                    
-                pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
-                pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
-                
-                
-                pygame.display.flip()
-                fenster.fill((0,0,0)) 
-            
-
-        pygame.draw.rect(fenster, lila, (x, y, breite, höhe))
-        pygame.draw.rect(fenster, gelb, (xn , yn, breite, höhe))
-
-        pygame.display.flip()
-        fenster.fill((0,0,0)) #Nach jedem gezeichneten Balken das Fenster übermalen
-
-            
-        #print(höhe)
+                höhe_array[i] = höhe_array[i] + multi #wachsen des lilanen Balkens
 
 
-        if höhe >= 1280:
+        if höhe_array[i] >= 1280:
             richtung = False
 
 
         elif richtung == False:
-            print(höhe, "Final")
+            print("FINALE HÖHE")
+            
+                
+                    
+
+    pygame.display.flip()
+    fenster.fill((0,0,0)) #Nach jedem gezeichneten Balken das Fenster übermalen
+
+            
+
+
+    #if höhe_array >= 1280:
+    #    richtung = False
+
+
+#    elif richtung == False:
+#       print(höhe, "Final")
     
 
     

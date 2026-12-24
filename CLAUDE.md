@@ -124,12 +124,38 @@ Es gibt keinen festen Lernplan. Elias baut frei drauflos und fragt bei Bedarf na
 - Missverständnis: Elias dachte, ohne innere Schleife läuft das `if` nur einmal. Mit „Game-Loop = Zeile `while play == True:` plus alles Eingerückte darunter“ selbst verstanden: Alles darin läuft immer wieder, das ist die einzige Schleife, die man braucht. Danach die innere Schleife selbst entfernt, das Fenster geht wieder auf.
 - Balken wächst nicht sichtbar: Elias dachte, `höhe` verschiebt die Oberkante. Geklärt: Oberkante ist immer `y`, der Balken geht ab `y` um `höhe` nach unten. Zeile `y = 720 - höhe` steht nur über der Schleife, also wächst der Balken unten aus dem Fenster raus. 720 = Fensterhöhe = Boden.
 
+### Sitzung 02.12.2026: Balken wächst nach oben, Schrittweite
+
+- `y - höhe` speicherte nichts (gleicher Fehler wie am 20.10.). Elias dachte erst, `while` setzt Werte zurück. Mit Vergleich `höhe = höhe + 1` vs. `y - höhe` selbst gesehen, dass das `=` fehlt.
+- Danach `y = y - höhe`: `y` sprang pro Bild um rund 200 Pixel. Durchgerechnet (319, 117, −86). Geklärt: von 720 (Boden) abziehen, nicht vom alten `y`.
+- Missverständnis: Elias dachte, `höhe` ist eine Position. Geklärt mit `draw.rect(..., (x, y, breite, höhe))`: `x`/`y` = **wo** gemalt wird (Ecke oben links), `breite`/`höhe` = **wie groß**, pygame malt von der Ecke nach rechts und nach unten. Elias' Bild: `x`/`y` sind der **Dirigent**.
+- Eigene Lösung: `höhe + 1` und `y - 1` im Gleichschritt. Eigene Idee: eine Variable für beide (`multi`, Begriff Schrittweite erklärt). Selbst erkannt, dass `y != 0` bei Schrittweite 3 an der 0 vorbeispringt. `or` und `<=`/`>=` erklärt.
+- `!=` in Python wie in JavaScript, aber kein `!==`.
+- Elias hat Inline-Vorschläge im Editor abgeschaltet, weil sie Lösungen verraten.
+
+### Sitzung 09.–10.12.2026: Zweiter Balken, Demo
+
+- Gelber Balken mit eigenem `xn`, `yn`. Geklärt: `yn = y` kopiert nur den Wert einmal, danach sind beide nicht verbunden. Gelb benutzte noch `höhe` vom lila Balken.
+- RGB-Gelb `(255, 255, 0)` auf Wunsch direkt genannt (Farbwerte sind Nachschlagewissen, keine Lösung).
+- Auf Elias' Wunsch eine Demo für die Freundin gebaut, **außerhalb des Repos** in `../geschenk/geschenk.py` (Balken wachsen, Grau zu Rot, Geschenk, Klick zeigt Rose aus Schriftzeichen). Nicht committen. Start: `upanddown/.venv/bin/python geschenk/geschenk.py` aus `VS-Projekte`.
+
+### Sitzung 21.–24.12.2026: Listen und `for i in range`
+
+- Gelb unabhängig gemacht (`höhen`, `multin`, `yn` rechnet mit eigenem Wert). Überflüssige Zeile `yn = y` selbst erkannt.
+- Stack Overflow erklärt (Fehler: Aufrufstapel läuft über, in Python `RecursionError`; und die Webseite).
+- Viele Balken: Elias kam selbst auf Liste/Array. Erklärt: Index ab 0, `liste[i]` lesen und ändern (`zahlen[1] = zahlen[1] + 5`), `len`. Faustregel: Was pro Balken anders ist, kommt in eine Liste, Gleiches bleibt Variable. `y` muss nicht gespeichert werden, weil `y = 720 - höhe`.
+- `for i in range(...)` lange erklärt. Hilfreich war das Bild vom **Briefkasten**: `for Aktion in aktion` gibt Briefe einzeln, `for i in range(0, 2)` gibt Zahlen einzeln (0, dann 1). `i` zählt nicht selbst, `range` weiß nichts von der Liste, die zweite Zahl ist die Grenze und nicht dabei. Zur Listenposition wird `i` erst durch `höhe_array[i]`.
+- Nutzen der Schleife verstanden: eine `draw.rect`-Zeile statt einer pro Balken.
+- Fehler gelesen: `TypeError: can only concatenate list (not "int") to list` (`höhe_array + multi`, `+` klebt bei Listen zusammen). Selbst zu `höhe_array[i] = höhe_array[i] + multi` korrigiert. `NameError: name 'i' is not defined` (Zeile `y = 720 - höhe_array[i]` über der Schleife), selbst gelöscht.
+- `x = x + 100` **in** der Klammer von `draw.rect` geht nicht (Befehl statt Wert). Als Elias verwirrt war, half eine Tabelle (`i` → `x`), selbst auf `i * 150` gekommen.
+- `flip()`/`fill()` in der `for`-Schleife: nur ein Balken sichtbar bzw. alle außer dem ersten flackern. Mit Durchspielen pro `i` erklärt, selbst nach die `for`-Schleife verschoben.
+- Ausblick erklärt, noch nicht umgesetzt: Timer mit `pygame.time.get_ticks()` (Startzeit pro Balken aus `i`), Fensterbreite mit `fenster.get_width()`, Vollbild mit `set_mode((0, 0), pygame.FULLSCREEN)` (kein X, darum vorher Esc über `pygame.KEYDOWN` / `pygame.K_ESCAPE` einbauen; Notausgang ⌘ + Q).
+
 ### Hier geht es weiter
 
-- Aktueller Code in `visualizer.py` (committet als „Quick fixes“): Keine innere Schleife mehr. In der Game-Loop: `draw.rect` + `flip()`, dann `if richtung == True:` mit `höhe = höhe + 1`, dann die Zeilen `höhe,` und `y - höhe` (beide tun nichts), `print(y, "Y")`, nochmal `draw.rect` + `flip()` + `fill()`, dann `if höhe >= 1280: richtung = False`, darunter `elif richtung == False:` **im** Hoch-Zweig (gehört zum inneren `if`).
-- Aktuelles Problem: Balken wächst nicht sichtbar. `y - höhe` rechnet, speichert aber nichts (gleicher Fehler wie am 20.10. mit `y + 1`). Außerdem ist die Rechnung falsch, richtig wäre `720 - höhe`. Elias selbst finden lassen!
-- Offene Frage an Elias (zuerst stellen): „Was zeigt `print(y, "Y")` im Terminal, und warum ändert sich die Zahl nicht?“
-- Weitere Probleme (Elias selbst finden lassen!): Es wird pro Durchlauf zweimal gezeichnet und zweimal `flip()` aufgerufen. `elif richtung == False:` steht falsch eingerückt. Die Grenze 1280 ist die Fensterbreite, nicht die Höhe (720).
-- Nächster Schritt: Runter-Zweig macht `höhe` kleiner, mit Grenze oben und unten (z. B. 600 und 50).
-- Danach: Tempo bremsen (`pygame.time.Clock`, `tick(60)`), `print`s in der Schleife raus. Später mehrere Balken nebeneinander.
-- Aufräumen: auskommentierte alte `def Balken` löschen, `720` steht doppelt (Fenster und `y`; später Variable für Fensterhöhe), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen können weg, `bz` klären.
+- Aktueller Code in `visualizer.py` (Änderungen seit Commit „commit“ **nicht committet**): Liste `höhe_array` mit 7 Werten, `for i in range(0, 6)` in der Game-Loop, darin `y = 720 - höhe_array[i]` und ein `draw.rect` mit `(i * 150, y, breite, höhe_array[i])`. Wachsen mit `höhe_array[i] = höhe_array[i] + multi`, solange `y != 0 or y < 0`. `flip()` und `fill()` einmal nach der `for`-Schleife. Läuft, alle Balken wachsen.
+- Reste, die Elias selbst finden soll: `if i >= 1: x = x + 100` (tut nichts mehr, `x` unbenutzt), Grenze `höhe_array[i] >= 1280` (Fensterbreite statt Höhe 720), ein einziges `richtung` für alle Balken (wenn einer oben ist, gilt `False` für alle), `range(0, 6)` passt nicht zur Liste mit 7 Werten (`len` benutzen), `elif richtung == False` hängt am Grenz-`if`.
+- Elias' nächstes Ziel (zuerst): Anzahl der Balken passt sich an die Fensterbreite an, erster Balken bei `x = 0`, auch im Vollbild. Offene Frage an Elias: „Jeder Balken braucht 150 Pixel. Wie viele passen in 1280, und was machst du mit der Kommazahl?“ (Ziel: `//`, dann Liste mit passender Länge, z. B. `[200] * anzahl`, und `range(len(...))`.) Davor Esc zum Beenden einbauen, dann Vollbild.
+- Danach: Timer, damit jeder Balken 3 Sekunden nach dem vorigen startet. Offene Frage: „Wie rechnest du die Startzeit eines Balkens aus seinem `i` aus, und wo muss die Prüfung stehen?“
+- Später: Richtung pro Balken (Liste), Runter-Zweig mit Grenze oben und unten, Tempo mit `pygame.time.Clock` / `tick(60)`.
+- Aufräumen: `720` und `1280` als Variablen (bzw. `get_width()`/`get_height()`), Variable `Aktion` vs. `aktion` (Vorschlag: `brief`), numpy-Testzeilen und unbenutzte Farben/Variablen (`bz`, `x`, `magenta`, `gelb`) können weg.
