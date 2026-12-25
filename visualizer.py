@@ -5,7 +5,7 @@ pygame.init()#pygame MODUL init ist die FUNKTION
 #Fenster bauen 
 play = True #True False sind Boolean
 fenster = pygame.display.set_mode((1280, 720))#Max Macbook (1470 x 956 - Menüleiste Retina )
-bz = True #gezeichneter Balken
+
 
 
 
@@ -15,13 +15,11 @@ höhe_array = [200, 250, 300, 350, 400, 450, 500]
 lila = (150, 0, 255) #Farbe ist ein Tuple der aus mehreren Zahlen zusammengefügt wird mit ()
 magenta= (255, 0, 255)
 gelb = (255, 255, 0)
-breite = 100
 
+breite = 100
 x = 0
 richtung = True
 multi = 1 # Gibt die Anzahl der Schritte an, 1x n, 2x = dopelt 3x = dreifach usw.
-
-      
 #(0, 0) ist oben links, y zählt nach unten. y ist die obere Kante vom Balken.
 #Fensterhöhe (720) minus Balkenhöhe = Balken steht genau unten auf dem Boden.
 
@@ -32,7 +30,7 @@ multi = 1 # Gibt die Anzahl der Schritte an, 1x n, 2x = dopelt 3x = dreifach usw
 print("vor der Game-Loop")
 while play == True:
 
-    for i in range(0,6):        
+    for i in range(0, len(höhe_array)):        
         #print (höhe_array[i])
         y = 720 - höhe_array[i]
         pygame.draw.rect(fenster, lila, (i * 150, y, breite, höhe_array[i]))
